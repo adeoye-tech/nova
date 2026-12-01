@@ -1,53 +1,52 @@
 
 import Link from "next/link";
+import { connection } from "next/server";
 import { db } from "@/prisma/db";
-
 export const dynamic = "force-dynamic";
-
 export default async function CategoriesPage() {
+  await connection();
+
   const categories = await db.orm.public.Category.all();
 
   return (
     <main className="min-h-screen bg-[#f2efe7] px-6 pb-24 pt-36 text-[#20251f] md:px-12">
       <p className="text-[10px] tracking-[0.25em] text-[#b94b37]">
-        EXPLORE NOVA / COLLECTIONS
+        THE NOVA STORE / COLLECTIONS
       </p>
 
-      <h1 className="font-editorial mt-6 text-7xl tracking-tight md:text-9xl">
-        Find your style<span className="text-[#b94b37]">.</span>
+      <h1 className="font-editorial mt-5 text-7xl leading-[0.9] tracking-[-0.05em] md:text-[10rem]">
+        Explore
+        <br />
+        our world<span className="text-[#b94b37]">.</span>
       </h1>
 
-      <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {categories.map((category) => (
-          <Link
-            key={category.id}
-            href={`/categories/${category.slug}`}
-            className="group flex min-h-64 flex-col justify-between border border-[#20251f]/20 p-7 transition-colors hover:bg-[#20251f] hover:text-[#f2efe7]"
-          >
-            <span className="text-[10px] tracking-widest">
-              NOVA COLLECTION
-            </span>
+      <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {categories.length > 0 ? (
+          categories.map((category) => (
+            <Link
+              key={category.id}
+              href={`/categories/${category.slug}`}
+              className="group border-t border-[#20251f]/20 py-8"
+            >
+              <p className="text-[9px] tracking-[0.2em] text-[#b94b37]">
+                NOVA COLLECTION
+              </p>
 
-            <div>
-              <h2 className="font-editorial text-5xl">
+              <h2 className="font-editorial mt-4 text-4xl transition-colors group-hover:text-[#b94b37] md:text-5xl">
                 {category.name}
               </h2>
-              <p className="mt-3 text-xs opacity-60">
-                {category.description || "Explore the collection."}
-              </p>
-              <p className="mt-8 text-xs tracking-widest">
-                EXPLORE COLLECTION ↗
-              </p>
-            </div>
-          </Link>
-        ))}
-      </div>
 
-      {categories.length === 0 && (
-        <p className="mt-16 text-sm text-[#20251f]/60">
-          Collections will appear here soon.
-        </p>
-      )}
+              <span className="mt-8 inline-block text-xs tracking-widest">
+                EXPLORE COLLECTION ↗
+              </span>
+            </Link>
+          ))
+        ) : (
+          <p className="py-12 text-sm text-[#20251f]/60">
+            Our collections are being prepared. Check back soon.
+          </p>
+        )}
+      </div>
     </main>
   );
 }

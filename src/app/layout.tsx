@@ -16,7 +16,7 @@ const sans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "NOVA — Objects of Expression",
+  title: "NOVA — Fashion World",
   description:
     "Discover considered fashion, accessories and lifestyle essentials at NOVA.",
 };

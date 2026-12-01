@@ -12,6 +12,8 @@ import BrandStory from "@/components/home/BrandStory";
 
 import { db } from "@/prisma/db";
 
+export const dynamic = "force-dynamic";
+
 async function ProductsFromDatabase() {
   const products = await db.orm.public.Product
     .include("category")

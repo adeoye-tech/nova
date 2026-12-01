@@ -1,9 +1,9 @@
 
 import { notFound } from "next/navigation";
 import { db } from "@/prisma/db";
+import AddToCartButton from "@/components/shop/AddToCartButton";
 
 export const dynamic = "force-dynamic";
-
 export default async function ProductPage({
   params,
 }: {
@@ -20,61 +20,102 @@ export default async function ProductPage({
     notFound();
   }
 
+  const formattedPrice = new Intl.NumberFormat("en-NG", {
+    style: "currency",
+    currency: "NGN",
+    maximumFractionDigits: 0,
+  }).format(product.price);
+
   return (
     <main className="min-h-screen bg-[#f2efe7] px-6 pb-24 pt-32 text-[#20251f] md:px-12">
+      {/* Breadcrumb */}
       <p className="text-[10px] tracking-[0.2em] text-[#b94b37]">
-        NOVA / {product.category.name.toUpperCase()}
+        NOVA / {product.category.name.toUpperCase()} / PRODUCT DETAILS
       </p>
 
-      <div className="mt-10 grid gap-12 md:grid-cols-2">
-        <div className="aspect-[4/5] overflow-hidden bg-[#e4dfd3]">
+      <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-20">
+        {/* Product image */}
+        <div className="relative aspect-[4/5] overflow-hidden bg-[#e9e5da]">
           {product.imageUrl ? (
             <img
               src={product.imageUrl}
               alt={product.name}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
             />
           ) : (
-            <div className="flex h-full items-center justify-center font-editorial text-5xl">
-              NOVA.
+            <div className="flex h-full flex-col items-center justify-center">
+              <span className="font-editorial text-7xl tracking-[-0.08em]">
+                NOVA<span className="text-[#b94b37]">.</span>
+              </span>
+              <span className="mt-3 text-[9px] tracking-[0.3em] text-[#20251f]/40">
+                FASHION WORLD
+              </span>
             </div>
+          )}
+
+          {product.featured && (
+            <span className="absolute left-5 top-5 bg-[#d8e76a] px-4 py-2 text-[9px] font-bold tracking-[0.15em] text-[#20251f]">
+              FEATURED PIECE
+            </span>
           )}
         </div>
 
-        <div className="flex flex-col justify-center">
-          <p className="text-xs tracking-widest text-[#b94b37]">
-            {product.category.name}
+        {/* Product information */}
+        <div className="flex flex-col justify-center py-6">
+          <p className="text-[10px] tracking-[0.25em] text-[#b94b37]">
+            {product.category.name.toUpperCase()}
           </p>
 
-          <h1 className="font-editorial mt-5 text-6xl leading-tight md:text-8xl">
+          <h1 className="font-editorial mt-5 text-6xl leading-[0.95] tracking-[-0.04em] md:text-8xl">
             {product.name}
+            <span className="text-[#b94b37]">.</span>
           </h1>
 
-          <p className="mt-6 text-2xl">
-            {new Intl.NumberFormat("en-NG", {
-              style: "currency",
-              currency: "NGN",
-              maximumFractionDigits: 0,
-            }).format(product.price)}
+          <p className="mt-8 text-2xl font-medium">
+            {formattedPrice}
           </p>
 
-          <p className="mt-8 max-w-lg text-sm leading-8 text-[#20251f]/70">
-            {product.description || "Discover this piece from the NOVA collection."}
+          {product.compareAtPrice &&
+            product.compareAtPrice > product.price && (
+              <p className="mt-2 text-sm text-[#20251f]/40 line-through">
+                {new Intl.NumberFormat("en-NG", {
+                  style: "currency",
+                  currency: "NGN",
+                  maximumFractionDigits: 0,
+                }).format(product.compareAtPrice)}
+              </p>
+            )}
+
+          <div className="my-8 h-px bg-[#20251f]/15" />
+
+          <p className="max-w-lg text-sm leading-8 text-[#20251f]/70">
+            {product.description ||
+              "Discover this considered piece from the NOVA collection. Designed to complement your everyday expression."}
           </p>
 
-          <p className="mt-8 text-xs tracking-widest">
-            {product.stock > 0
-              ? `${product.stock} AVAILABLE`
-              : "OUT OF STOCK"}
-          </p>
+          <div className="mt-10 flex items-center justify-between border-y border-[#20251f]/15 py-5">
+            <span className="text-[10px] tracking-[0.2em]">
+              AVAILABILITY
+            </span>
 
-          <button
-            type="button"
-            disabled={product.stock < 1}
-            className="mt-8 w-full bg-[#20251f] px-8 py-5 text-xs tracking-[0.2em] text-[#f2efe7] transition-colors hover:bg-[#b94b37] disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            {product.stock > 0 ? "ADD TO BAG" : "SOLD OUT"}
-          </button>
+            <span
+              className={`text-[10px] tracking-[0.15em] ${
+                product.stock > 0
+                  ? "text-[#20251f]"
+                  : "text-[#b94b37]"
+              }`}
+            >
+              {product.stock > 0
+                ? `${product.stock} AVAILABLE`
+                : "OUT OF STOCK"}
+            </span>
+          </div>
+
+          <AddToCartButton product={product} />
+
+          <p className="mt-5 text-center text-[9px] tracking-[0.15em] text-[#20251f]/45">
+            CONSIDERED DESIGN. EVERYDAY EXPRESSION.
+          </p>
         </div>
       </div>
     </main>
