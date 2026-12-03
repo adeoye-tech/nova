@@ -2,8 +2,10 @@
 import { notFound } from "next/navigation";
 import { db } from "@/prisma/db";
 import AddToCartButton from "@/components/shop/AddToCartButton";
+import WishlistButton from "@/components/shop/WishlistButton";
 
 export const dynamic = "force-dynamic";
+
 export default async function ProductPage({
   params,
 }: {
@@ -28,7 +30,6 @@ export default async function ProductPage({
 
   return (
     <main className="min-h-screen bg-[#f2efe7] px-6 pb-24 pt-32 text-[#20251f] md:px-12">
-      {/* Breadcrumb */}
       <p className="text-[10px] tracking-[0.2em] text-[#b94b37]">
         NOVA / {product.category.name.toUpperCase()} / PRODUCT DETAILS
       </p>
@@ -52,6 +53,8 @@ export default async function ProductPage({
               </span>
             </div>
           )}
+
+          <WishlistButton product={product} />
 
           {product.featured && (
             <span className="absolute left-5 top-5 bg-[#d8e76a] px-4 py-2 text-[9px] font-bold tracking-[0.15em] text-[#20251f]">

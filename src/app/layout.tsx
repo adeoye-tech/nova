@@ -1,7 +1,8 @@
-
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import { CartProvider } from "@/components/shop/CartProvider";
+import { WishlistProvider } from "@/components/shop/WishlistProvider";
+import Navbar from "@/components/layout/Navbar";
 import "./globals.css";
 
 const editorial = Cormorant_Garamond({
@@ -29,7 +30,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${editorial.variable} ${sans.variable}`}>
-        <CartProvider>{children}</CartProvider>
+        <CartProvider>
+          <WishlistProvider>
+            <Navbar />
+            {children}
+          </WishlistProvider>
+        </CartProvider>
       </body>
     </html>
   );

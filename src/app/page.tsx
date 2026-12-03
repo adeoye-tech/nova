@@ -1,10 +1,7 @@
 
 import { Suspense } from "react";
-
 import AnnouncementBar from "@/components/layout/AnnouncementBar";
-import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-
 import HeroSection from "@/components/home/HeroSection";
 import IntroSection from "@/components/home/IntroSection";
 import ProductCollection from "@/components/home/ProductCollection";
@@ -17,17 +14,19 @@ export const dynamic = "force-dynamic";
 async function ProductsFromDatabase() {
   const products = await db.orm.public.Product
     .include("category")
-    .where({ status: "ACTIVE" })
+   .where({
+  status: "ACTIVE",
+  featured: true,
+})
     .all();
 
-  return <ProductCollection products={products} />;
+  return <ProductCollection products={products} showViewAll />;
 }
 
 export default function Home() {
   return (
     <main>
       <AnnouncementBar />
-      <Navbar />
       <HeroSection />
       <IntroSection />
 

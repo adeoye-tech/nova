@@ -5,21 +5,21 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative mx-3 mt-3 min-h-[620px] overflow-hidden bg-[#20251f] md:mx-6 md:min-h-[740px]"
+      className="relative mx-3 mt-3 min-h-[580px] overflow-hidden bg-[#20251f] md:mx-6 md:min-h-[700px]"
     >
       {/* Fashion campaign background */}
       <div className="absolute inset-0">
         <img
           src="/images/nova-hero.jpg"
           alt=""
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full object-cover object-[center_35%] md:object-[center_30%]"
         />
       </div>
 
       {/* Subtle overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#20251f]/60 via-[#20251f]/20 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#20251f]/65 via-[#20251f]/25 to-transparent" />
 
-      <div className="relative z-10 flex min-h-[620px] flex-col justify-between p-7 text-[#f2efe7] md:min-h-[740px] md:p-14">
+      <div className="relative z-10 flex min-h-[580px] flex-col justify-between p-7 text-[#f2efe7] md:min-h-[700px] md:p-14">
         <div className="flex justify-between text-[9px] font-medium tracking-[0.2em]">
           <span>INDEPENDENT STYLE. CONSIDERED LIVING.</span>
           <span className="hidden md:block">EST. 2026 / NIGERIA</span>
