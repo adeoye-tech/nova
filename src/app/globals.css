@@ -124,6 +124,26 @@ button {
   background: white;
 }
 
+
+
+/* NOVA dark buttons */
+
+.nova-dark-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--forest) !important;
+  color: var(--paper) !important;
+  transition: background-color 0.2s ease;
+}
+
+.nova-dark-button:hover {
+  background-color: var(--red) !important;
+  color: var(--paper) !important;
+}
+
+
+
 /* Responsive */
 
 @media (max-width: 640px) {

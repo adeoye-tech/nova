@@ -81,7 +81,7 @@ export default function ShopBrowser({
       </p>
 
       {filteredProducts.length > 0 ? (
-        <ProductCollection products={filteredProducts} />
+       <ProductCollection products={filteredProducts} layout="shop" />
       ) : (
         <div className="px-6 py-20 text-center">
           <h2 className="font-editorial text-5xl">No pieces found.</h2>

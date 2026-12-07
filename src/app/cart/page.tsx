@@ -43,7 +43,7 @@ export default function CartPage() {
 
           <Link
             href="/shop"
-            className="mt-8 inline-block bg-[#20251F] px-10 py-5 text-[10px] tracking-[0.2em] text-[#F2EFE7] transition-colors hover:bg-[#B94B37]"
+            className="mt-8 nova-dark-button inline-block bg-[#20251F] px-10 py-5 text-[10px] tracking-[0.2em] text-[#F2EFE7] transition-colors hover:bg-[#B94B37]"
           >
             EXPLORE THE COLLECTION
           </Link>
@@ -72,12 +72,11 @@ export default function CartPage() {
           href="/shop"
           className="border-b border-[#20251F]/50 pb-2 text-[10px] tracking-widest"
         >
-          CONTINUE SHOPPING ↗
+          CONTINUE SHOPPING
         </Link>
       </div>
 
       <div className="mt-16 grid gap-16 lg:grid-cols-[1fr_360px]">
-        {/* Cart items */}
         <section>
           <div className="border-b border-[#20251F]/20 pb-4 text-[10px] tracking-[0.2em]">
             YOUR ITEMS
@@ -172,7 +171,6 @@ export default function CartPage() {
           </div>
         </section>
 
-        {/* Order summary */}
         <aside className="h-fit bg-[#E9E5DB] p-7 md:p-8">
           <p className="text-[10px] tracking-[0.2em]">
             ORDER SUMMARY
@@ -185,7 +183,9 @@ export default function CartPage() {
 
           <div className="mt-5 flex justify-between border-t border-[#20251F]/15 pt-5 text-sm">
             <span>Delivery</span>
-            <span className="text-[#20251F]/50">Calculated at checkout</span>
+            <span className="text-[#20251F]/50">
+              Calculated at checkout
+            </span>
           </div>
 
           <div className="mt-6 flex justify-between border-t border-[#20251F]/20 pt-6">
@@ -197,16 +197,15 @@ export default function CartPage() {
             </span>
           </div>
 
-          <button
-            type="button"
-            disabled
-            className="mt-8 w-full cursor-not-allowed bg-[#20251F]/40 px-6 py-5 text-[10px] tracking-[0.2em] text-[#F2EFE7]"
+          <Link
+            href="/checkout"
+            className="mt-8 nova-dark-button block w-full bg-[#20251F] px-6 py-5 text-center text-[10px] tracking-[0.2em] text-[#F2EFE7] transition-colors hover:bg-[#B94B37]"
           >
-            CHECKOUT — COMING SOON
-          </button>
+            PROCEED TO CHECKOUT
+          </Link>
 
           <p className="mt-4 text-center text-[10px] leading-5 text-[#20251F]/50">
-            Delivery charges will be calculated when checkout is available.
+            Delivery charges will be calculated at checkout.
           </p>
 
           <Link
